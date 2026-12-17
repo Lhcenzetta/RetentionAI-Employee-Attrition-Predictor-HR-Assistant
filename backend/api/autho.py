@@ -12,8 +12,6 @@ bearer_scheme = HTTPBearer()
 router = APIRouter()
 
 model = joblib.load("/Users/lait-zet/Desktop/The Briefs/RetentionAI-Employee-Attrition-Predictor-HR-Assistant/ml/model.pkl")
-
-
 def verify_token(cred: HTTPAuthorizationCredentials = Depends(bearer_scheme)):
     token = cred.credentials
     try:
@@ -21,8 +19,6 @@ def verify_token(cred: HTTPAuthorizationCredentials = Depends(bearer_scheme)):
         return user.user
     except Exception:
         raise HTTPException(status_code=401, detail="Invalid or expired token")
-
-
 @router.post("/registre")
 def registre(user: shcemas.CreateUser):
     response = supabase.auth.sign_up({
