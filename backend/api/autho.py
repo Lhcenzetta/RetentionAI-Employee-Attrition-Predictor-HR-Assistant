@@ -28,8 +28,6 @@ def registre(user: shcemas.CreateUser):
     if response.user is None:
         raise HTTPException(status_code=400, detail="Registration failed")
     return {"user_id": response.user.id}
-
-
 @router.post("/login")
 def sign_in(user: shcemas.CreateUser):
     response = supabase.auth.sign_in_with_password({
@@ -43,8 +41,6 @@ def sign_in(user: shcemas.CreateUser):
         "token_type": "bearer",
         "user_id": response.user.id
     }
-
-
 @router.post("/predict_profile")
 def predict_profile(profile: shcemas.ProfileUser, current_user=Depends(verify_token)):
     data = {
